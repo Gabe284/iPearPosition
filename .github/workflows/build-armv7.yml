@@ -14,12 +14,15 @@ jobs:
     name: Build iPhoneOS 9.3 / ARMv7
     runs-on: ubuntu-22.04
     env:
-      THEOS: ${{ runner.temp }}/theos
       CI: "1"
 
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Set isolated Theos path
+        shell: bash
+        run: echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
 
       - name: Install Theos and Linux cross-toolchain
         shell: bash
