@@ -2,39 +2,54 @@
 
 ## Host requirements
 
-Theos supports Linux build hosts. The build host still needs a compatible iOS SDK and an ARMv7-capable Apple toolchain. Consult the upstream [Theos installation guide](https://theos.dev/docs/installation) before setting up a new environment.
+Theos supports Linux hosts for iOS builds. Fedora is supported by the upstream installer, which installs its prerequisites, Linux cross-toolchain, and default SDKs. Theos must be installed and run as a normal user, not root.
 
-Install Theos as a normal user, not as root. Keep machine-specific paths and SDK settings in the local Theos configuration rather than committing them to this repository.
+The iPhone 4S is an ARMv7 device. Use the classic 32-bit-compatible linker/toolchain path; do not assume that a contemporary Apple Xcode linker can produce binaries suitable for the oldest iOS releases.
 
-## Configure Theos
+References:
+- Theos Linux installation: https://theos.dev/docs/installation-linux
+- Theos 32-bit deployment notes: https://theos.dev/docs/32-bit-deployment
+- Theos SDK collection: https://github.com/theos/sdks
 
-Set THEOS to the path of your local Theos checkout. For example:
+## Fedora Asahi setup
 
-    export THEOS="$HOME/theos"
+This repository provides a helper that keeps its Theos checkout separate from other local development tools:
 
-Theos also reads a local configuration file from one of these locations:
+    ./scripts/bootstrap-fedora.sh
 
-- $XDG_CONFIG_HOME/theos/rc.mk
-- $HOME/.config/theos/rc.mk
-- $HOME/.theosrc
+The default installation path is:
 
-Do not commit local machine configuration or signing credentials.
+    ~/.local/opt/theos-ipearposition
+
+The helper calls the official Theos installer as the current user. The installer uses sudo to install host dependencies. It then adds the pinned iPhoneOS 9.3 SDK release used by this project.
+
+You can override the location:
+
+    THEOS="$HOME/.local/opt/theos-ipearposition" ./scripts/bootstrap-fedora.sh
+
+Do not run the helper as root. It does not install anything onto the iPhone.
 
 ## Build
 
-From the repository root:
+After setup:
 
-    make clean
-    make
+    export THEOS="$HOME/.local/opt/theos-ipearposition"
+    ./scripts/build.sh
 
-The Makefile selects ARMv7 and an iOS 9.0 deployment target. The selected SDK must actually include the required UIKit headers and support 32-bit ARM compilation.
+The project uses:
+- iPhoneOS 9.3 SDK (iPhoneOS9.3.sdk)
+- iOS 9.0 minimum deployment target
+- ARMv7 only
+- Objective-C, ARC, UIKit, Foundation, and QuartzCore
 
-## Verify the output
+The build script creates a rootful Cydia package and validates its package metadata, app bundle, Info.plist, and Mach-O architecture. Build output is written to packages/.
 
-Before device testing, inspect the built executable with the architecture tools available in the toolchain. Confirm it is 32-bit ARMv7 and that its minimum deployment version is compatible with iOS 9.3.6.
+## CI build
 
-A compile or link success is only a build check. Install and launch validation must happen separately on the physical target.
+GitHub Actions runs the same project build on Ubuntu 22.04. It uploads the .deb as a short-lived workflow artifact. CI success proves compilation and package-structure checks only; it does not prove launch or runtime behavior on an iPhone 4S.
 
-## Device testing
+## Device installation
 
-Use a known-good package installation and retain a recovery path. Test the planner first; it should not require root access or modify system location services. Runtime experiments belong in a later, separately reviewed milestone.
+Do not install an unverified package onto the daily-use handset. First inspect the package metadata and contents. When ready for physical validation, install over SSH/Cydia only with a current backup and a recovery path.
+
+The current build is a coordinate planner only. It does not inject or replace location data in other processes.

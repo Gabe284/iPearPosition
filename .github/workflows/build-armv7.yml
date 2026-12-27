@@ -1,0 +1,53 @@
+name: ARMv7 iOS Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build iPhoneOS 9.3 / ARMv7
+    runs-on: ubuntu-22.04
+    env:
+      THEOS: ${{ runner.temp }}/theos
+      CI: "1"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Theos and Linux cross-toolchain
+        shell: bash
+        run: |
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          test -x "$THEOS/toolchain/linux/iphone/bin/clang"
+          "$THEOS/toolchain/linux/iphone/bin/clang" --version
+
+      - name: Install the legacy iOS 9.3 SDK
+        shell: bash
+        run: |
+          if [[ ! -d "$THEOS/sdks/iPhoneOS9.3.sdk" ]]; then
+            curl -fL --retry 3 \
+              https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS9.3.sdk.tar.xz \
+              -o "$RUNNER_TEMP/iPhoneOS9.3.sdk.tar.xz"
+            tar -tJf "$RUNNER_TEMP/iPhoneOS9.3.sdk.tar.xz" >/dev/null
+            tar -xJf "$RUNNER_TEMP/iPhoneOS9.3.sdk.tar.xz" -C "$THEOS/sdks"
+          fi
+          test -d "$THEOS/sdks/iPhoneOS9.3.sdk"
+
+      - name: Build and verify ARMv7 Debian package
+        shell: bash
+        run: ./scripts/build.sh
+
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPearPosition-0.1.0-iphoneos-arm
+          path: packages/*.deb
+          if-no-files-found: error
+          retention-days: 14

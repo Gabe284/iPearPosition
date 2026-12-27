@@ -4,7 +4,9 @@
 - [x] Create the public repository.
 - [x] Document the iPhone4,1 / iOS 9.3.6 / ARMv7 target.
 - [x] Add an initial UIKit application and Theos Makefile.
-- [ ] Verify the first ARMv7 build on the developer host.
+- [x] Pin an iOS 9.3 SDK for the ARMv7 build.
+- [x] Add Fedora Asahi bootstrap and GitHub Actions build workflow.
+- [ ] Verify the first ARMv7 build on the developer host / CI.
 - [ ] Confirm the app launches on the physical iPhone 4S.
 
 ## M1 — Location planner

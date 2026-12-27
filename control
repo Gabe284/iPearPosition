@@ -1,0 +1,10 @@
+Package: com.gabe284.ipearposition
+Name: iPear Position
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Native location planning and authorized device-testing tools for legacy iOS.
+ A lightweight UIKit application targeting iPhone 4S and iOS 9.3.6.
+Maintainer: iPear Project
+Author: iPear Project
+Section: Utilities
+Priority: optional
