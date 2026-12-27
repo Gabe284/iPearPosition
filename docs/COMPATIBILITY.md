@@ -23,6 +23,7 @@
 - The CI toolchain uses the Linux cross-toolchain distributed by Theos' installer.
 - Avoid SwiftUI, Combine, Swift concurrency, and APIs introduced after iOS 9.
 - UIStackView is available starting with iOS 9 and is the newest layout primitive used by the current starter screen.
+- Use CGFloat for UIFont weight arguments; the iOS 9.3 SDK declares the weight parameter as CGFloat and does not provide the newer UIFontWeight typedef.
 - Check every API's availability against the iOS 9.3 SDK and runtime.
 - Keep third-party dependencies to a minimum.
 - A successful cross-compile is not proof of device compatibility.

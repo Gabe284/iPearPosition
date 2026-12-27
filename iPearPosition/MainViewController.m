@@ -37,7 +37,7 @@ static NSString * const IPearSavedTargetsKey = @"com.gabe284.ipearposition.saved
     return [UIColor colorWithRed:red / 255.0 green:green / 255.0 blue:blue / 255.0 alpha:1.0];
 }
 
-- (UILabel *)labelWithText:(NSString *)text size:(CGFloat)size weight:(UIFontWeight)weight color:(UIColor *)color {
+- (UILabel *)labelWithText:(NSString *)text size:(CGFloat)size weight:(CGFloat)weight color:(UIColor *)color {
     UILabel *label = [[UILabel alloc] init];
     label.text = text;
     label.font = [UIFont systemFontOfSize:size weight:weight];
