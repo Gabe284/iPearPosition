@@ -59,7 +59,7 @@ Use a Theos environment with an iOS SDK that contains the required iOS 9-era UIK
     make clean
     make
 
-The first build gate is a successful ARMv7 application link. A successful host build does not establish that the binary launches correctly on iOS 9.3.6; physical-device validation is required.
+The first build gate is a successful ARMv7 application link. GitHub Actions builds the rootful Cydia package and publishes it as a short-lived workflow artifact. A successful host build does not establish that the binary launches correctly on iOS 9.3.6; physical-device validation is required.
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and verification guidance.
 
