@@ -1,0 +1,25 @@
+# Theos build output
+.theos/
+obj/
+packages/
+.deb/
+*.deb
+*.ipa
+
+# Xcode / macOS
+DerivedData/
+build/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+.DS_Store
+
+# Local developer configuration and secrets
+.theosrc
+.env
+.env.*
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.key
