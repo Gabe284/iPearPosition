@@ -1,8 +1,8 @@
 #import "MainViewController.h"
+#import <QuartzCore/QuartzCore.h>
 #import <math.h>
 
 static NSString * const IPearSavedTargetsKey = @"com.gabe284.ipearposition.savedTargets";
-static NSString * const IPearMintColorHex = @"#8FFFC0";
 
 @interface MainViewController () <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate>
 
