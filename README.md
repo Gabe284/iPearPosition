@@ -76,9 +76,9 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup and verification guidan
 
 | Feature | Status |
 |---|---|
-| UIKit application scaffold | In progress |
-| Coordinate entry and validation | In progress |
-| Saved locations | In progress |
+| UIKit application scaffold | Implemented; build not verified |
+| Coordinate entry and validation | Implemented; device test pending |
+| Saved locations | Implemented; device test pending |
 | Interactive MapKit selection | Planned |
 | Route editor and playback planner | Planned |
 | Movement / heading model | Planned |
