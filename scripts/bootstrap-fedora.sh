@@ -28,6 +28,12 @@ mkdir -p "$(dirname "$THEOS")"
 echo "Installing Theos into: $THEOS"
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
 
+# Theos builds Debian packages on Fedora too; its Red Hat installer path does
+# not currently guarantee dpkg-deb, which our package verification uses.
+sudo dnf install -y dpkg file
+command -v dpkg-deb >/dev/null
+command -v file >/dev/null
+
 SDK="$THEOS/sdks/iPhoneOS9.3.sdk"
 if [[ ! -d "$SDK" ]]; then
     archive="$(mktemp)"
